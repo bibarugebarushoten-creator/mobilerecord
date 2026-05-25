@@ -1,0 +1,285 @@
+<div class="ofgf-mobile-playlists">
+
+  <div class="mobile-header">
+    <div class="star-row">✦ ★ ✧ ★ ✦</div>
+    <h1>PLAYLISTS</h1>
+    <p>tap a record to jump into the archive</p>
+  </div>
+
+  <a href="#nico" class="playlist-card blue">
+    <div class="record-wrap">
+      <div class="record">
+        <img src="NICO-IMAGE-URL-HERE" alt="">
+      </div>
+    </div>
+    <div class="playlist-info">
+      <span>01 / ニコニコ</span>
+      <h2>NICO NICO MEGA MIX!</h2>
+      <p>vocaloid, utaite, internet classics</p>
+    </div>
+  </a>
+
+  <a href="#livehouse" class="playlist-card red">
+    <div class="record-wrap">
+      <div class="record">
+        <img src="LIVEHOUSE-IMAGE-URL-HERE" alt="">
+      </div>
+    </div>
+    <div class="playlist-info">
+      <span>02 / ライブハウス</span>
+      <h2>FROM THE LIVE HOUSE</h2>
+      <p>bands, venues, underground finds</p>
+    </div>
+  </a>
+
+  <a href="#top-picks" class="playlist-card yellow">
+    <div class="record-wrap">
+      <div class="record">
+        <img src="TOP-PICKS-IMAGE-URL-HERE" alt="">
+      </div>
+    </div>
+    <div class="playlist-info">
+      <span>03 / 現在再生中</span>
+      <h2>OFGF TOP PICKS</h2>
+      <p>what I am listening to right now</p>
+    </div>
+  </a>
+
+  <a href="#kanpai" class="playlist-card red">
+    <div class="record-wrap">
+      <div class="record">
+        <img src="KANPAI-IMAGE-URL-HERE" alt="">
+      </div>
+    </div>
+    <div class="playlist-info">
+      <span>04 / 乾杯</span>
+      <h2>KANPAIIIII ☆</h2>
+      <p>Japanese-inspired latin, pop, and party sounds</p>
+    </div>
+  </a>
+
+  <a href="#funk" class="playlist-card blue">
+    <div class="record-wrap">
+      <div class="record">
+        <img src="FUNK-IMAGE-URL-HERE" alt="">
+      </div>
+    </div>
+    <div class="playlist-info">
+      <span>05 / グルーヴ</span>
+      <h2>FUNK N SOUL</h2>
+      <p>basslines, groove, city-pop adjacent energy</p>
+    </div>
+  </a>
+
+  <button onclick="ofgfRandomPlaylist()" class="spin-button">
+    ★ RANDOM SPIN ★
+  </button>
+
+</div>
+
+<script>
+function ofgfRandomPlaylist() {
+  const links = ["#nico", "#livehouse", "#top-picks", "#kanpai", "#funk"];
+  window.location.href = links[Math.floor(Math.random() * links.length)];
+}
+</script>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.ofgf-mobile-playlists {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 14px 40px;
+  background: transparent;
+  font-family: "Courier New", monospace;
+  color: #111;
+}
+
+.mobile-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.star-row {
+  font-size: 28px;
+  letter-spacing: -2px;
+  color: #111;
+  text-shadow: 2px 2px 0 #fff04a;
+}
+
+.mobile-header h1 {
+  margin: 6px 0 0;
+  font-size: 48px;
+  line-height: .85;
+  letter-spacing: -4px;
+  font-weight: 900;
+  text-shadow: 3px 3px 0 #fff04a;
+}
+
+.mobile-header p {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 7px 10px;
+  background: #fff04a;
+  border: 2px solid #111;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.playlist-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 12px;
+  min-height: 138px;
+  background: rgba(255,255,255,.82);
+  border: 2px solid #111;
+  box-shadow: 6px 6px 0 #111;
+  color: #111;
+  text-decoration: none;
+}
+
+.playlist-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 #111;
+}
+
+.record-wrap {
+  width: 112px;
+  height: 112px;
+  position: relative;
+}
+
+.record {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, white 0 12%, #111 13% 100%);
+  border: 2px solid #111;
+  position: relative;
+  overflow: hidden;
+}
+
+.record::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,.35);
+  pointer-events: none;
+}
+
+.record img {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #111;
+  background: #fff;
+  z-index: 2;
+}
+
+.playlist-info span {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  background: #111;
+  color: #fff04a;
+  padding: 4px 6px;
+}
+
+.playlist-info h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: .95;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+.playlist-info p {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.blue {
+  border-color: #2457a6;
+}
+
+.red {
+  border-color: #c83932;
+}
+
+.yellow {
+  border-color: #d8a600;
+}
+
+.blue .playlist-info h2 {
+  text-shadow: 1px 1px 0 rgba(36,87,166,.25);
+}
+
+.red .playlist-info h2 {
+  text-shadow: 1px 1px 0 rgba(200,57,50,.22);
+}
+
+.yellow .playlist-info h2 {
+  text-shadow: 1px 1px 0 rgba(216,166,0,.25);
+}
+
+.spin-button {
+  display: block;
+  width: calc(100% - 12px);
+  margin: 28px auto 0;
+  padding: 15px 10px;
+  background: #111;
+  color: #fff04a;
+  border: 2px solid #111;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 5px 5px 0 #c83932;
+}
+
+.spin-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #2457a6;
+}
+
+@media (max-width: 360px) {
+  .playlist-card {
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+  }
+
+  .record-wrap,
+  .record {
+    width: 96px;
+    height: 96px;
+  }
+
+  .playlist-info h2 {
+    font-size: 19px;
+  }
+
+  .playlist-info p {
+    font-size: 11px;
+  }
+}
+</style>
